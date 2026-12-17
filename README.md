@@ -220,7 +220,7 @@ Athr does **not** request background location, phone state, overlay, or storage 
 - There are no accounts, ads, analytics, crash trackers, or third-party SDKs that collect data.
 - Requests to Ummah API contain only content identifiers (surah, ayah, collection). They contain **no personal data**.
 
-📄 **Full privacy policy (Arabic / English):** https://faressallam75.github.io/athr/privacy/
+📄 **Full privacy policy (Arabic / English):** https://faressallam75.github.io/athr-atzkar/privacy/
 
 ---
 
