@@ -14,7 +14,7 @@ Quran, Tafsir, Hadith, Athkar, prayer times with Adhan, Qibla, Zakat, and the Hi
 ![Version](https://img.shields.io/badge/version-1.0.0-0F4C3A)
 ![Google Play](https://img.shields.io/badge/Google%20Play-coming%20soon-414141?logo=googleplay)
 
-[العربية](#نبذة-بالعربية) · [Features](#features) · [Architecture](#architecture) · [Privacy Policy](https://faressallam75.github.io/athr/privacy/)
+[العربية](#نبذة-بالعربية) · [Features](#features) · [Architecture](#architecture) · [Privacy Policy](https://faressallam75.github.io/athr-atzkar/privacy/)
 
 </div>
 
@@ -255,7 +255,7 @@ Athr does **not** request background location, phone state, overlay, or storage 
 
 ## Contact
 
-To report a bug or suggest a feature, open an [issue](https://github.com/FaresSallam75/athr/issues).
+To report a bug or suggest a feature, open an [issue](https://github.com/FaresSallam75/athr-atzkar/issues).
 
 ---
 
