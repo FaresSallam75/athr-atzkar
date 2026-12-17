@@ -229,6 +229,8 @@ Athr does **not** request background location, phone state, overlay, or storage 
 | Source | Used for | Terms |
 |---|---|---|
 | [Tanzil Project](https://tanzil.net) | Quran text (Uthmani) | Text included **verbatim, unmodified**, and the app links back to tanzil.net as the license requires |
+| [Tafsir al-Muyassar](https://tanzil.net/trans/ar.muyassar) — King Fahd Glorious Quran Printing Complex | Verse of the Day tafsir (Arabic) | Non-commercial use, via Tanzil.net |
+| [Saheeh International](https://tanzil.net/trans/en.sahih) | Verse of the Day translation (English) | Non-commercial use, via Tanzil.net |
 | [Amiri Quran font](https://github.com/aliftype/amiri) | Quran typography | SIL Open Font License 1.1 |
 | [Ummah API](https://ummahapi.com/api/docs) | Tafsir, audio, Hadith, Duas, Names, Hijri calendar, Zakat info | Public API |
 | [adhan_dart](https://pub.dev/packages/adhan_dart) | Prayer times and Qibla calculation | MIT |
