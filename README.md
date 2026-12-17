@@ -278,7 +278,7 @@ Screenshots and descriptions in this repository may not be reused without permis
 - **التقويم الهجري** والمناسبات الإسلامية.
 - عربي وإنجليزي، ووضع فاتح وداكن.
 
-**الخصوصية:** مفيش حسابات، ولا إعلانات، ولا تتبع. الموقع بيتعالج على جهازك بس. [سياسة الخصوصية](https://faressallam75.github.io/athr/privacy/)
+**الخصوصية:** مفيش حسابات، ولا إعلانات، ولا تتبع. الموقع بيتعالج على جهازك بس. [سياسة الخصوصية](https://faressallam75.github.io/athr-atzkar/privacy/)
 
 <div align="center">
 
