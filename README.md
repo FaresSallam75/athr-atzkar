@@ -5,7 +5,7 @@
 # Athr · أثر
 
 **A complete, privacy-first Islamic companion app built with Flutter.**
-Quran, Tafsir, Hadith, Athkar, prayer times with Adhan, Qibla, Zakat, and the Hijri calendar, in Arabic and English.
+Quran, Tafsir, Hadith, Athkar, prayer times with Adhan, a Salawat reminder, Qibla, Zakat, and the Hijri calendar, in Arabic and English.
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
 ![State](https://img.shields.io/badge/state-BLoC%20%2F%20Cubit-8A2BE2)
@@ -48,6 +48,7 @@ Quran, Tafsir, Hadith, Athkar, prayer times with Adhan, Qibla, Zakat, and the Hi
 - The **Quran text** ships inside the app (Tanzil Uthmani), rendered in the *Amiri Quran* font.
 - **Prayer times** and the **Qibla direction** are calculated **on the device** with astronomical formulas. Your location never leaves your phone.
 - **Adhan notifications** are scheduled locally up to 30 days ahead and refreshed daily in the background.
+- An optional **"Send blessings upon the Prophet ﷺ" reminder** plays a recorded salawat every 15, 30, or 60 minutes, even when the app is closed.
 
 Online content (Tafsir, recitation audio, Hadith, Duas, Names of Allah, Hijri calendar, Zakat info) is fetched from [Ummah API](https://ummahapi.com/api/docs) and cached on the device, so anything you've opened once stays available without a connection.
 
@@ -72,17 +73,26 @@ There are no accounts, no ads, no analytics, and no Firebase.
 - **Ayah-by-ayah recitation audio** with a selectable default reciter.
 - Per-ayah actions: bookmark, share, copy, play, tafsir.
 - An adjustable Arabic text size.
+- **Ayah of the day** on the home screen: a curated verse with a short tafsir (Al-Muyassar in Arabic, Saheeh International in English) that changes each time the app starts.
 - **Mutashabihat**: similar verses, including a random-verse mode for memorization review.
 
 ### 🕌 Prayer Times & Adhan
 - Prayer times are **calculated on the device**, with no network needed.
 - **22 calculation methods** (Umm Al-Qura by default, plus Egyptian, MWL, ISNA, Karachi, Gulf, Kuwait, Qatar, Dubai, Turkey Diyanet, JAKIM, and more).
-- **Adhan notifications** for all 5 prayers, each with its own sound:
+- **Adhan notifications** for all 5 prayers, each with its own short Adhan alert sound (bundled as `.caf` on iOS):
   - Android: scheduled **30 days** ahead with exact alarms, and refreshed daily by a background job.
-  - iOS: scheduled **12 days** ahead, within the system's notification limit.
+  - iOS: scheduled **12 days** ahead (60 notifications), within the system's limit of 64 pending notifications.
 - Changing the calculation method or location **reschedules the Adhan instantly**.
 - Follows the device's time zone.
 - A live countdown to the next prayer on the home screen.
+
+### 🔔 Salawat Reminder (صلِّ على النبي ﷺ)
+- A recorded "صلِّ على النبي ﷺ" that plays every **15, 30, or 60 minutes**.
+- **Off by default.** Turn it on and choose the interval in Settings.
+- It's one repeating local notification, so it keeps working **with the app closed** and uses a single iOS slot.
+- It has its own custom sound on Android and iOS (`.caf`), on a separate notification channel from the Adhan.
+- Rescheduling the Adhan never cancels the reminder.
+- If exact alarms aren't allowed (Android 14+), it falls back to approximate timing instead of failing.
 
 ### 🧭 Qibla
 - A compass-based Qibla finder.
@@ -150,6 +160,8 @@ flowchart LR
     S --> TQ[Bundled Quran Text]
     S --> BG[Background Adhan Refresh]
     PC --> N[Local Notifications]
+    DR[Salawat Reminder] --> N
+    S --> DR
     BG --> PC
 ```
 
@@ -187,6 +199,7 @@ sequenceDiagram
 
 - **N** is 30 days on Android and 12 on iOS.
 - The background job never asks for permissions or location. It only reuses the last coordinates saved on the device.
+- The Adhan scheduler only cancels Adhan notifications. The Salawat reminder is a separate repeating notification, so it survives every reschedule.
 
 ### Zakat
 
@@ -204,9 +217,9 @@ The *hawl* (one full lunar year of ownership) is the user's responsibility and i
 | Permission | Why |
 |---|---|
 | Location (fine / coarse) | Calculate prayer times and the Qibla (foreground only) |
-| Notifications | Adhan notifications |
-| Exact alarms | Fire the Adhan at the exact minute |
-| Boot completed | Restore scheduled Adhan after a reboot |
+| Notifications | Adhan notifications and the Salawat reminder |
+| Exact alarms | Fire the Adhan and the reminder on time |
+| Boot completed | Restore scheduled notifications after a reboot or an update |
 | Internet | Tafsir, audio, Hadith, and other online content |
 
 Athr does **not** request background location, phone state, overlay, or storage permissions.
@@ -229,8 +242,7 @@ Athr does **not** request background location, phone state, overlay, or storage 
 | Source | Used for | Terms |
 |---|---|---|
 | [Tanzil Project](https://tanzil.net) | Quran text (Uthmani) | Text included **verbatim, unmodified**, and the app links back to tanzil.net as the license requires |
-| [Tafsir al-Muyassar](https://tanzil.net/trans/ar.muyassar) — King Fahd Glorious Quran Printing Complex | Verse of the Day tafsir (Arabic) | Non-commercial use, via Tanzil.net |
-| [Saheeh International](https://tanzil.net/trans/en.sahih) | Verse of the Day translation (English) | Non-commercial use, via Tanzil.net |
+| [Tanzil Translations](https://tanzil.net/trans/) | Ayah of the day: Tafsir Al-Muyassar (Arabic), Saheeh International (English) | Free for non-commercial use, with attribution |
 | [Amiri Quran font](https://github.com/aliftype/amiri) | Quran typography | SIL Open Font License 1.1 |
 | [Ummah API](https://ummahapi.com/api/docs) | Tafsir, audio, Hadith, Duas, Names, Hijri calendar, Zakat info | Public API |
 | [adhan_dart](https://pub.dev/packages/adhan_dart) | Prayer times and Qibla calculation | MIT |
@@ -272,8 +284,9 @@ Screenshots and descriptions in this repository may not be reused without permis
 
 **أثر** تطبيق إسلامي شامل مبني بـ Flutter، يجمع:
 
-- **القرآن الكريم** كامل بدون إنترنت (نص تنزيل العثماني + خط أميري قرآن)، مع تفسير ابن كثير والتلاوة لكل آية والمتشابهات.
-- **مواقيت الصلاة والأذان** محسوبة على الجهاز نفسه، مع ٢٢ طريقة حساب (أم القرى افتراضيًا). الأذان مجدول ٣٠ يوم على أندرويد ويتحدث تلقائيًا كل يوم.
+- **القرآن الكريم** كامل بدون إنترنت (نص تنزيل العثماني + خط أميري قرآن)، مع تفسير ابن كثير، والتلاوة لكل آية، وآية اليوم بتفسير الميسر، والمتشابهات.
+- **مواقيت الصلاة والأذان** محسوبة على الجهاز نفسه، مع ٢٢ طريقة حساب (أم القرى افتراضيًا). الأذان مجدول ٣٠ يوم على أندرويد ويتحدث تلقائيًا كل يوم، ولكل صلاة صوت تنبيه خاص بيها على أندرويد و iOS.
+- **تذكير "صلِّ على النبي ﷺ"** بصوت مسجّل كل ١٥ أو ٣٠ أو ٦٠ دقيقة، وبيشتغل والتطبيق مقفول. مقفول افتراضيًا، وبيتشغل من الإعدادات.
 - **القبلة** محسوبة محليًا من غير ما موقعك يخرج من الجهاز.
 - **الأذكار والأدعية، والحديث، وأسماء الله الحسنى، والأسماء الإسلامية.**
 - **حاسبة الزكاة** بالنصاب الصحيح و١٢ عملة.
